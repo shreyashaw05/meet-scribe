@@ -1,10 +1,10 @@
-# MeetScribe 🎙️
+# MeetScribe
 
 MeetScribe is a browser extension that acts as a real-time AI assistant for capturing, transcribing, and summarizing meetings in Google Meet, Microsoft Teams, and Zoom Web. Built as a Chrome Side Panel, it mixes microphone audio and browser tab audio, transcribes the mixed stream in real-time, and generates structured, professional notes using Gemini or OpenAI.
 
 ---
 
-## 🚀 Project Overview
+## Project Overview
 
 MeetScribe helps professionals capture every detail of their virtual meetings without manual note-taking. It runs entirely inside the browser's side panel, providing a non-intrusive, live transcription and immediate summarization interface.
 
@@ -18,7 +18,7 @@ MeetScribe helps professionals capture every detail of their virtual meetings wi
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 MeetScribe is built on a modern, developer-friendly client-side stack:
 
@@ -36,7 +36,7 @@ MeetScribe is built on a modern, developer-friendly client-side stack:
 
 ---
 
-## 🔑 Environment Variables & Security
+## Environment Variables & Security
 
 A `.env` file template is included in the project root:
 
@@ -47,24 +47,14 @@ GEMINI_API_KEY=your_gemini_api_key_here
 
 ### Why must users/developers provide their own API Keys?
 
-Unlike typical web applications where secrets are hidden behind a secure server, **browser extensions run entirely client-side inside the user's browser**. 
-
-1. **Security & Exposure Risks**: 
-   * Any API key hardcoded in the source code or bundled at build-time is shipped directly to the user's machine. 
-   * Anyone downloading the extension can inspect the packaged JavaScript source files or monitor local network requests to steal developer-provided credentials.
-2. **Usage Rates & API Billing**: 
-   * Services like Deepgram, Gemini, and OpenAI charge per token or audio minute.
-   * If the extension shared a single hardcoded developer key, the developer would incur unlimited financial liability, and the API would quickly hit rate limits—making the extension fail for all users.
-3. **Data Privacy**:
-   * Storing keys in Chrome's local storage (`chrome.storage.local`) ensures that credentials stay local to the user's browser.
-   * Transcription audio data and text prompts are sent directly from the user's browser to the AI service endpoints; there is no third-party intermediary server.
+Unlike backend-driven apps, browser extensions execute fully on the client side, meaning any hardcoded API keys can be easily extracted from the built files. Requiring users to provide their own keys protects developer credentials from theft and avoids massive centralized API billing. It also ensures data privacy, as keys are saved locally in the browser storage (`chrome.storage.local`) and interact directly with the official API endpoints.
 
 > [!IMPORTANT]
 > To run the extension, users should go to the **Settings** tab in the side panel and input their own credentials for **Deepgram** and **Gemini/OpenAI**.
 
 ---
 
-## ⚙️ Setup and Installation
+## Setup and Installation
 
 Follow these steps to set up MeetScribe locally for development:
 
@@ -100,7 +90,7 @@ If you want to load the built extension into your personal Chrome browser:
 
 ---
 
-## ⚠️ Assumptions and Limitations
+## Assumptions and Limitations
 
 Please read the following constraints carefully before using MeetScribe:
 
@@ -118,7 +108,3 @@ If you do not have a Deepgram API Key:
 * **No Cloud Sync**: All recorded transcripts, meeting files, summaries, and API keys are stored in the client-side `chrome.storage.local` store. They are not uploaded to any database.
 * **Data Loss risk**: Clearing browser cache/cookies, clearing extension storage, or uninstalling the extension will permanently delete all meeting history and settings.
 * **Storage limits**: Chrome local storage has standard memory limitations. Extremely long meetings or massive session histories may fill up storage quickly (though exporting transcripts as PDF/Markdown is encouraged).
-
-### 4. WebSocket and Network Dependability
-* Real-time STT streaming via Deepgram uses persistent WebSocket connections.
-* Any network disruption, VPN disconnect, or packet loss can cause the WebSocket to close, interrupting transcription for that portion of the meeting.
