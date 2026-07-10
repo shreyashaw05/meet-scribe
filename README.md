@@ -94,10 +94,10 @@ If you want to load the built extension into your personal Chrome browser:
 
 Please read the following constraints carefully before using MeetScribe:
 
-### 1. Tab Capture Dialog Requirement
-MeetScribe mixes browser tab audio with microphone input to capture other participants. Due to browser sandboxing and privacy regulations:
-* Chrome requires a native screen-sharing prompt every time you start recording.
-* **Important**: You must select the specific **"Chrome Tab"** tab (e.g., Google Meet tab), and you **must check the "Share audio" checkbox** at the bottom-left of the dialog. Failing to check this box means only your microphone will be captured, and you won't hear other meeting participants in the transcription.
+### 1. Tab Capture and Audio Mixing Constraints
+MeetScribe mixes browser tab audio with microphone input to capture all participants. This introduces the following constraints:
+* **Audio Sharing Prompt**: Chrome requires a native screen-sharing prompt every time you start recording. You must select the specific **"Chrome Tab"** and check the **"Share audio"** checkbox. If left unchecked, only your microphone will be captured.
+* **Simultaneous Speaking**: Because the tab audio and microphone audio are mixed into a single mono stream before being sent to the transcription engine, the engine cannot perform speaker separation on overlapping voices. If multiple people speak at the same time, only the dominant speaker is transcribed, or the output becomes garbled.
 
 ### 2. Web Speech Fallback Limitation
 If you do not have a Deepgram API Key:
